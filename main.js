@@ -22,7 +22,26 @@ const GATE = {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
   let openLightbox = () => {};
-  const burstPhotos = ['mirror', 'pout', 'mcd', 'swap', 'kitchen', 'elevator', 'puppy', 'bench', 'dog', 'closet', 'us', 'asleep', 'little', 'sparkler', 'summer', 'autumn', 'winter', 'kiss'];
+  // Every photo on the wall, in order: [file name, aspect ratio, alt text].
+  // Add or remove entries freely — the grid re-flows, and the hero trail,
+  // the burst effect and the lightbox all pick photos up from here.
+  const WALL = [
+    ['bench', 3 / 4, 'A bench at night'],
+    ['puppy', 1206 / 1800, 'A playful selfie'],
+    ['dog', 3 / 4, 'The dog asleep on a cushion'],
+    ['elevator', 3 / 4, 'A selfie in an elevator'],
+    ['asleep', 9 / 16, 'Asleep with a phone on the chest'],
+    ['closet', 3 / 4, 'Sorting through a cupboard'],
+    ['kitchen', 4 / 3, 'Cooking together in the kitchen'],
+    ['mcd', 3 / 4, 'A doodled late-night selfie'],
+    ['mirror', 3 / 4, 'A mirror selfie'],
+    ['swap', 9 / 16, 'A face-swap filter'],
+    ['pout', 3 / 4, 'A selfie with a pout'],
+    ['us', 3 / 4, 'The two of us side by side'],
+  ];
+  // Photos outside the wall that still fly out of the closing burst.
+  const BURST_EXTRA = ['little', 'sparkler', 'summer', 'autumn', 'winter', 'kiss'];
+  const burstPhotos = [...new Set([...WALL.map(([n]) => n), ...BURST_EXTRA])];
 
   sinceCounter();
   const gateOpen = initGate();
@@ -90,9 +109,9 @@ const GATE = {
   }
 
   /* ---------- Loader ---------- */
-  const preload = [
-    'us', 'mirror', 'closet', 'pout', 'mcd', 'swap', 'bench', 'puppy', 'dog', 'elevator',
-  ].map((n) => `assets/img/${n}.jpg`);
+  const preload = ['us', ...WALL.map(([n]) => n).filter((n) => n !== 'us')]
+    .slice(0, 10)
+    .map((n) => `assets/img/${n}.jpg`);
 
   root.classList.add('is-loading');
   lenis?.stop();
@@ -347,7 +366,7 @@ const GATE = {
   function heroTrail(getProgress) {
     const box = $('.hero__trail');
     const sticky = $('.hero__sticky');
-    const srcs = ['mirror', 'closet', 'pout', 'mcd', 'puppy', 'bench', 'swap', 'dog', 'elevator', 'kitchen'];
+    const srcs = WALL.map(([n]) => n).slice(0, 10);
     const pool = srcs.map((n) => {
       const img = new Image();
       img.src = `assets/img/${n}.jpg`;
@@ -431,21 +450,10 @@ const GATE = {
   function initWall() {
     const viewport = $('.wall__viewport');
     const plane = $('.wall__plane');
-    const photos = [
-      ['bench', 3 / 4, 'A bench at night'],
-      ['puppy', 1206 / 1800, 'A playful selfie'],
-      ['dog', 3 / 4, 'The dog asleep on a cushion'],
-      ['elevator', 3 / 4, 'A selfie in an elevator'],
-      ['asleep', 9 / 16, 'Asleep with a phone on the chest'],
-      ['closet', 3 / 4, 'Sorting through a cupboard'],
-      ['kitchen', 4 / 3, 'Cooking together in the kitchen'],
-      ['mcd', 3 / 4, 'A doodled late-night selfie'],
-      ['mirror', 3 / 4, 'A mirror selfie'],
-      ['swap', 9 / 16, 'A face-swap filter'],
-      ['pout', 3 / 4, 'A selfie with a pout'],
-      ['us', 3 / 4, 'The two of us side by side'],
-    ];
-    const cols = 4, rows = 3;
+    const photos = WALL;
+    // Grid grows with the list: 12 photos → 4×3, 20 → 6×4, and so on.
+    const cols = Math.max(3, Math.round(Math.sqrt(photos.length * 1.6)));
+    const rows = Math.ceil(photos.length / cols);
     let cellW, cellH, BW, BH, M;
     const tiles = photos.map(([name, ar, alt], k) => {
       const el = document.createElement('figure');

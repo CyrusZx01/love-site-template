@@ -50,7 +50,17 @@ Replace the files in `assets/img/` — keep the filenames, or change the `src` a
 | `summer.jpg`, `autumn.jpg`, `winter.jpg` | Season cards | 4:3 |
 | `kiss.jpg` | Scratch card (use it only here) | 4:5 |
 
-The wall order and captions live in `initWall()` in `main.js`; the loader and burst lists are the two arrays near the top of the same file.
+The wall order and captions live in the `WALL` list at the top of `main.js` — one line per photo. The loader, the hero trail and the closing burst all read from that same list.
+
+### Any number of photos
+
+Eighteen is just how many placeholders there are; the site does not care how many photographs you have.
+
+- **The wall** (`WALL` in `main.js`): add a line per photo — `['filename-without-extension', width / height, 'Alt text']`. The grid re-flows to fit: 12 photos sit in a 4×3 arrangement, 20 in 6×4, five in 3×2. Delete a line to drop a photo. The grid is derived from the list length, so nothing else needs touching.
+- **The reel** (the horizontal strip) is plain HTML in `index.html`: copy one `<figure class="reel__item">` block and point it at your image. Two inline values place it — `--ar` (the image's aspect ratio, e.g. `3/4`) and `--h` (its height as a percentage of the band, 48–74). Alternating `reel__item--low` / `reel__item--high` gives the staggered look.
+- **The season cards** are `<article class="season">` blocks — copy one if you want a fourth season.
+- **The loader** preloads the first ten wall photos; the hero trail cycles through the first ten too.
+- **Photos outside the wall** that should still appear in the closing burst go in `BURST_EXTRA` next to `WALL`.
 
 The video: `assets/video/laugh-scrub.mp4` is the scroll-scrubbed version — every frame a keyframe, no audio. `laugh.mp4` is the same clip with sound for the "watch it with sound" dialog. `poster.jpg` is the still shown first. Replace all three, or delete the section if you don't have a clip.
 
