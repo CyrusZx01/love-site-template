@@ -1,4 +1,6 @@
-# A website for two people
+# A website for two people · 两个人的网站
+
+**English** · [中文](#中文)
 
 A small, cinematic couple website — built as a single page that unfolds as you scroll. No framework, no build step: plain HTML, CSS and vanilla JS, with GSAP and Lenis vendored locally so it runs offline.
 
@@ -52,7 +54,7 @@ Replace the files in `assets/img/` — keep the filenames, or change the `src` a
 
 The wall order and captions live in the `WALL` list at the top of `main.js` — one line per photo. The loader, the hero trail and the closing burst all read from that same list.
 
-### Any number of photos
+#### Any number of photos
 
 Eighteen is just how many placeholders there are; the site does not care how many photographs you have.
 
@@ -127,3 +129,139 @@ Accessibility: the page works without JavaScript, keyboards can drive everything
 ## License
 
 MIT — see [LICENSE](LICENSE). Take it, change it, give it to someone.
+
+---
+
+<a id="中文"></a>
+
+# 给两个人的网站
+
+[English](#a-website-for-two-people--两个人的网站) · **中文**
+
+一个电影感的双人小网站——单页,随滚动逐屏展开。没有框架,没有构建步骤:纯 HTML、CSS 和原生 JS,GSAP 与 Lenis 已放在本地,断网也能跑。
+
+这是一个模板。照片是程序生成的渐变占位图,名字是占位符,所有文案都留给你换成自己的。
+
+## 里面有什么
+
+| 屏 | 发生了什么 |
+| --- | --- |
+| **Hero 主视觉** | 两个可变字重的名字;一张展开成全屏的照片,指针划过处是液态 WebGL 表面 |
+| **Statement 独白** | 一段话随阅读逐词点亮 |
+| **Reel 相册** | 钉住的横向照片条,倾斜角度跟随滚动速度 |
+| **Ten seconds 十秒** | 由滚动位置拖动播放的视频,字幕逐拍切换 |
+| **Seasons 季节** | 三张叠放的全屏卡片(夏 / 秋 / 冬) |
+| **Before 从前** | 童年照片进入视野时像底片一样「显影」 |
+| **Late nights 深夜** | 整屏漆黑,指针就是手电筒 |
+| **Everything else 其余** | 可拖拽的无尽照片墙,点一张放大看 |
+| **One more thing 还有一件事** | 全息刮刮卡,刮开 42% 自动揭晓 |
+| **Close 结尾** | 长按 `&`,光环充满后照片和火花炸开;下方是相爱天数 |
+| **Between us 我们之间** | 私密日记:选名字、选心情、写几句。条目在本浏览器里以 AES-GCM 加密,可通过一次性代码互相交换 |
+
+贯穿全站:密码页、磁吸按钮、导航里乱码滚动的章节名、点击火花、颗粒质感。
+
+## 跑起来
+
+```bash
+cd love-site-template
+python3 -m http.server 5391
+# 浏览器打开 http://localhost:5391
+```
+
+密码页用 `demo` 就能进——在任何地方分享之前,先把它换掉。
+
+## 改成你的
+
+需要动的只有四个文件:`index.html`(文案和结构)、`styles.css`(所有颜色和字体)、`main.js`(配置 + 动效)、`diary.js`(日记)。
+
+### 1. 照片
+
+替换 `assets/img/` 里的文件——保持文件名不变,或者去改 `index.html` 里的 `src`。导出时长边 1600px 左右,JPG 质量 80 就足够。
+
+| 文件 | 用在哪 | 建议形状 |
+| --- | --- | --- |
+| `us.jpg` | 主视觉、放大查看 | 横图或方图 |
+| `mirror.jpg`、`elevator.jpg`、`pout.jpg`、`mcd.jpg`、`closet.jpg`、`bench.jpg`、`dog.jpg`、`little.jpg`、`sparkler.jpg` | 相册、照片墙、炸开效果 | 3:4 竖图 |
+| `swap.jpg`、`asleep.jpg` | 相册、照片墙、手电筒屏 | 9:16 |
+| `kitchen.jpg` | 相册、照片墙 | 4:3 |
+| `puppy.jpg` | 照片墙 | 2:3 |
+| `summer.jpg`、`autumn.jpg`、`winter.jpg` | 季节卡片 | 4:3 |
+| `kiss.jpg` | 刮刮卡(只在这里用) | 4:5 |
+
+照片墙的顺序和描述在 `main.js` 顶部的 `WALL` 列表里——一张照片一行。加载动画、主视觉的鼠标照片拖尾、结尾的炸开效果,都读同一份列表。
+
+#### 照片数量随意
+
+18 张只是占位图的数量,照片多少都可以。
+
+- **照片墙**(`main.js` 里的 `WALL`):每张照片加一行——`['文件名(不带扩展名)', 宽 / 高, 'alt 文字']`。网格会按数量自动重排:12 张是 4×3,20 张是 6×4,5 张是 3×2。删一行就少一张。列数和行数都是从列表长度算出来的,其他地方不用动。
+- **相册**(横向条)是 `index.html` 里的普通 HTML:复制一个 `<figure class="reel__item">` 块,换图片路径。位置由两个内联值决定——`--ar`(图片比例,如 `3/4`)和 `--h`(高度占整条的百分比,48–74)。交替使用 `reel__item--low` / `reel__item--high` 就有错落感。
+- **季节卡片**是 `<article class="season">` 块——想要第四个季节,复制一个就行。
+- **加载动画**预载照片墙的前 10 张;主视觉拖尾也轮播前 10 张。
+- **不在照片墙上、但仍要出现在结尾炸开效果里**的照片,放进 `WALL` 旁边的 `BURST_EXTRA`。
+
+关于视频:`assets/video/laugh-scrub.mp4` 是供滚动拖动的版本——每帧都是关键帧、无音轨;`laugh.mp4` 是同一段带声音的版本,给「带声音看」弹窗用;`poster.jpg` 是首帧图。三个都替换掉;没有视频的话,把对应那一屏删掉即可。
+
+### 2. 名字、日期、文案
+
+- 名字出现在主视觉、结尾、页脚和日记里(`diary.js` 的 `WHO_LABEL`)。
+- `main.js` 顶部的 `TOGETHER_SINCE`——换成你们的日期;设成 `null` 就不显示天数。
+- 三张季节卡片就是普通标题,改成你们这一年真实发生过的事就好。
+
+### 3. 密码页
+
+密码页只存 SHA-256 哈希,盐是 `love-template:`。为自己的密码生成哈希:
+
+```bash
+node -e "const c=require('crypto');console.log(c.createHash('sha256').update('love-template:'+process.argv[1].toLowerCase().replace(/[\s.\-\/]/g,'')).digest('hex'))" '你的密码'
+```
+
+粘进 `main.js` 的 `GATE.hashes`。列表里任一哈希都能开门;清空列表就完全去掉密码页。记得把提示文案也改掉。
+
+### 4. 日记
+
+打开 `diary.js`,改一行:
+
+```js
+const SEED = 'LOVE-TEMPLATE-CHANGE-ME';
+```
+
+两个人都要用同一个种子词,用日期就很合适。旁边的盐也可以改,但一定要在开始写之前改,否则之前的条目就解不开了。名字在 `WHO_LABEL`,心情在 `MOOD_EMOJI`。
+
+**它有多私密?** 老实说:条目从不离开浏览器,落盘时也确实是正经加密——但密钥来自写在源码里的一个词。这能挡住随手拿到你手机的人,也挡得住搜索引擎和托管平台的日志;挡不住拿到这个仓库的人。适合存纪念,不适合存秘密。
+
+每个人写的东西只存在各自的浏览器里。点某条上的「Share」会复制一小段代码,对方粘进「Got a code from the other one?」,用同一个种子词就能解开。
+
+## 部署
+
+任何静态托管都行。Vercel 一条命令:
+
+```bash
+npx vercel deploy --prod
+```
+
+`vercel.json` 已经给 `assets/` 设了长缓存,并让搜索引擎不收录本站。Netlify 直接把文件夹拖进去;GitHub Pages 推上去、在设置里开启即可——没有构建步骤。
+
+## 目录结构
+
+```
+index.html        全部文案和结构
+styles.css        设计变量、布局、每一屏
+main.js           配置(日期、密码页)+ 全部动效
+diary.js          本地加密日记
+assets/img/       照片(这里是占位图)
+assets/video/     拖动视频、带声视频、首帧图
+assets/vendor/    gsap、ScrollTrigger、lenis
+```
+
+可访问性:关掉 JavaScript 页面照样完整可读,所有交互都能用键盘操作,`prefers-reduced-motion` 会关掉动效层。
+
+## 致谢
+
+- [GSAP](https://gsap.com/) 3.12.5 与 ScrollTrigger——已本地打包
+- [Lenis](https://github.com/darkroomengineering/lenis)——平滑滚动,已本地打包
+- [Geist](https://vercel.com/font)——字体,从 Google Fonts 加载,并带系统字体兜底
+
+## 许可证
+
+MIT——见 [LICENSE](LICENSE)。拿去改,送给某个人。
