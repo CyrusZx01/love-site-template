@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alex &amp; Sam</title>
+  <meta name="description" content="A small website about two people. A template you can make your own.">
+  <meta name="theme-color" content="#0e0c0b">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0c0b'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial' font-size='30' font-weight='600' text-anchor='middle' fill='%23f2ece5'%3EA%26amp%3BS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
+  <link rel="preload" as="image" href="assets/img/us.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip" href="#why">Skip to the story</a>
+
+  <!-- Password gate: set GATE in main.js -->
+  <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <form class="gate__form" autocomplete="off">
+      <h2 class="gate__to" id="gate-title">For you.</h2>
+      <label class="gate__label" for="gate-input" data-gate-hint>Type “demo” to look inside.</label>
+      <div class="gate__row">
+        <input id="gate-input" class="gate__input" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <button class="btn gate__go" type="submit">Open</button>
+      </div>
+      <p class="gate__error" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <!-- Loader: lifts once the first photographs are decoded -->
+  <div class="loader" aria-hidden="true">
+    <span class="loader__names">Alex &amp; Sam</span>
+    <span class="loader__count" data-count>0</span>
+    <span class="loader__bar"><i></i></span>
+  </div>
+
+  <header class="nav">
+    <a class="nav__mark" href="#top" aria-label="Back to the top">A&amp;S</a>
+    <span class="nav__chapter" aria-hidden="true"><span data-chapter-label>Hello</span></span>
+  </header>
+
+  <main>
+    <!-- 1 · Hero: the two names, one photograph that opens into the whole screen -->
+    <section class="hero" id="top" data-chapter="Hello">
+      <div class="hero__sticky">
+        <div class="hero__trail" aria-hidden="true"></div>
+
+        <figure class="hero__frame">
+          <img src="assets/img/us.jpg" alt="The two of us, side by side" fetchpriority="high">
+        </figure>
+
+        <h1 class="hero__title">
+          <span class="hero__name hero__name--a" data-split>Alex</span>
+          <span class="hero__amp" aria-hidden="true">&amp;</span>
+          <span class="visually-hidden">and</span>
+          <span class="hero__name hero__name--b" data-split>Sam</span>
+        </h1>
+
+        <p class="hero__line">A small website about two people.</p>
+        <p class="hero__hint" aria-hidden="true">Scroll</p>
+        <p class="hero__dedication">Sam, this one is for you.</p>
+      </div>
+    </section>
+
+    <!-- 2 · Statement: words light up as you read -->
+    <section class="statement" id="why" data-chapter="Why">
+      <div class="statement__sticky">
+        <p class="statement__text" data-words>
+          I made this because a camera roll is no place to keep you. So here it is, all in one place:
+          the late-night photos, the badly timed selfies, the ones where neither of us is looking,
+          and every time you pretended not to laugh. It is for <span data-accent>you.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 · Reel: pinned horizontal scroll -->
+    <section class="reel" data-chapter="Us">
+      <div class="reel__pin">
+        <div class="reel__track">
+          <div class="reel__intro">
+            <h2 class="reel__title">Us, mostly.</h2>
+            <p class="reel__sub">Mirrors, filters, and very serious faces.</p>
+          </div>
+          <figure class="reel__item" style="--ar: 3/4; --h: 74" data-cursor="Open"><img src="assets/img/mirror.jpg" alt="A mirror selfie of the two of us" loading="lazy" decoding="async"></figure>
+          <figure class="reel__item reel__item--low" style="--ar: 3/4; --h: 56" data-cursor="Open"><img src="assets/img/elevator.jpg" alt="A selfie in an elevator" loading="lazy" decoding="async"></figure>
+          <figure class="reel__item reel__item--high" style="--ar: 3/4; --h: 64" data-cursor="Open"><img src="assets/img/pout.jpg" alt="A close selfie, one of us pouting" loading="lazy" decoding="async"></figure>
+          <figure class="reel__item" style="--ar: 9/16; --h: 70" data-cursor="Open"><img src="assets/img/swap.jpg" alt="A face-swap filter gone wrong" loading="lazy" decoding="async"></figure>
+          <figure class="reel__item reel__item--low" style="--ar: 4/3; --h: 48" data-cursor="Open"><img src="assets/img/kitchen.jpg" alt="Cooking together in the kitchen" loading="lazy" decoding="async"></figure>
+          <figure class="reel__item reel__item--high" style="--ar: 3/4; --h: 62" data-cursor="Open"><img src="assets/img/mcd.jpg" alt="A doodled late-night selfie" loading="lazy" decoding="async"></figure>
+          <div class="reel__outro">
+            <p>More of this, please.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Ten seconds: the video, scrubbed by scroll -->
+    <section class="scrub" data-chapter="Ten seconds">
+      <div class="scrub__sticky">
+        <div class="scrub__copy">
+          <h2 class="scrub__title">Ten seconds.</h2>
+          <ol class="scrub__beats">
+            <li class="is-on">Me, being annoying.</li>
+            <li>Her, being patient.</li>
+            <li>Her, giving up.</li>
+          </ol>
+          <button class="btn" type="button" data-sound>Watch it with sound</button>
+        </div>
+        <div class="scrub__frame">
+          <video class="scrub__video" src="assets/video/laugh-scrub.mp4" poster="assets/video/poster.jpg" muted playsinline preload="auto" aria-label="A short clip of the two of us"></video>
+        </div>
+        <div class="scrub__meter" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- 5 · Seasons: stacked full-screen cards -->
+    <section class="seasons" data-chapter="Seasons">
+      <article class="season">
+        <div class="season__inner">
+          <img src="assets/img/summer.jpg" alt="A bright day out, crowds under a blue sky" loading="lazy" decoding="async">
+          <div class="season__copy">
+            <h2 class="season__title" data-split>Summer</h2>
+            <p>The loud one.</p>
+          </div>
+        </div>
+      </article>
+      <article class="season">
+        <div class="season__inner">
+          <img src="assets/img/autumn.jpg" alt="An afternoon in autumn light" loading="lazy" decoding="async">
+          <div class="season__copy">
+            <h2 class="season__title" data-split>Autumn</h2>
+            <p>The golden one.</p>
+          </div>
+        </div>
+      </article>
+      <article class="season">
+        <div class="season__inner">
+          <img src="assets/img/winter.jpg" alt="A slow winter morning indoors" loading="lazy" decoding="async">
+          <div class="season__copy">
+            <h2 class="season__title" data-split>Winter</h2>
+            <p>The one with snow everywhere.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6 · Before: childhood photos develop as you scroll -->
+    <section class="before" data-chapter="Before">
+      <div class="before__sticky">
+        <figure class="before__a"><img src="assets/img/little.jpg" alt="A childhood photograph, long before us" loading="lazy" decoding="async"></figure>
+        <div class="before__copy">
+          <h2 class="before__title">Long before us, there was already you.</h2>
+          <p class="before__sub">Same grin. Same mischief.</p>
+        </div>
+        <figure class="before__b"><img src="assets/img/sparkler.jpg" alt="Another photograph from childhood" loading="lazy" decoding="async"></figure>
+      </div>
+    </section>
+
+    <!-- 7 · Late nights: the cursor is a flashlight -->
+    <section class="night" data-chapter="Late nights">
+      <div class="night__stage" data-cursor="Light">
+        <figure class="night__a"><img src="assets/img/bench.jpg" alt="A night out, sitting on a bench" loading="lazy" decoding="async"></figure>
+        <figure class="night__b"><img src="assets/img/asleep.jpg" alt="Asleep with a phone on the chest" loading="lazy" decoding="async"></figure>
+        <div class="night__dark" aria-hidden="true"></div>
+        <div class="night__copy">
+          <h2 class="night__title">Late nights.</h2>
+          <p class="night__sub">Move the light around.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · Everything else: a draggable, endless wall -->
+    <section class="wall" data-chapter="Everything else">
+      <div class="wall__viewport" data-cursor="Drag" tabindex="0" aria-label="A wall of photographs. Drag to move, or use the arrow keys.">
+        <div class="wall__plane"></div>
+      </div>
+      <div class="wall__label">
+        <h2 class="wall__title">Everything else.</h2>
+        <p class="wall__sub">Drag around. Tap one to open it.</p>
+      </div>
+    </section>
+
+    <!-- 9 · One more thing: a scratch card -->
+    <section class="secret" data-chapter="One more thing">
+      <div class="secret__copy">
+        <h2 class="secret__title">One more thing.</h2>
+        <p class="secret__sub">Scratch the card.</p>
+        <button class="btn secret__skip" type="button">Just show me</button>
+      </div>
+      <div class="secret__card">
+        <img src="assets/img/kiss.jpg" alt="A kiss on the cheek" loading="lazy" decoding="async">
+        <canvas class="secret__foil" aria-hidden="true"></canvas>
+        <span class="secret__glare" aria-hidden="true"></span>
+      </div>
+      <div class="secret__message" aria-live="polite">
+        <p lang="zh">我爱你。</p>
+        <p lang="de">Ich liebe dich.</p>
+        <p>I love you.</p>
+      </div>
+    </section>
+
+    <!-- 10 · Close -->
+    <section class="close" data-chapter="Still going">
+      <h2 class="close__title">
+        <span class="close__name" data-split>Alex</span>
+        <span class="visually-hidden">and</span>
+        <button class="close__amp" type="button" aria-label="Press and hold">
+          <svg class="close__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="1"/></svg>
+          <span aria-hidden="true">&amp;</span>
+        </button>
+        <span class="close__name" data-split>Sam</span>
+      </h2>
+      <p class="close__line">To be continued.</p>
+      <p class="close__hint" data-hold-hint>Press and hold the &amp;.</p>
+      <p class="close__since" data-since hidden></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Made with care, for someone.</span>
+    <span>An open template · MIT</span>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <!-- Diary: private notes between the two of us, encrypted in this browser -->
+  <button class="diary-fab" type="button" aria-controls="diary" data-open-diary>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.7 4.8 3.2 7.3 8 8-4.8.7-7.3 3.2-8 8-.7-4.8-3.2-7.3-8-8 4.8-.7 7.3-3.2 8-8z"/></svg>
+    <span>Between us</span>
+  </button>
+
+  <dialog class="diary" id="diary" aria-label="Between us — notes and moods">
+    <div class="diary__scroll">
+      <header class="diary__head">
+        <h2 class="diary__title">Between us.</h2>
+        <p class="diary__sub">Moods and small things, kept just here.</p>
+        <button class="btn diary__close" type="button" data-close-diary>Close</button>
+      </header>
+
+      <section class="diary__new" aria-label="Write an entry">
+        <div class="diary__who" role="group" aria-label="Who is writing">
+          <button class="diary__author is-on" type="button" data-author="s">Alex</button>
+          <button class="diary__author" type="button" data-author="c">Sam</button>
+        </div>
+        <div class="diary__moods" role="radiogroup" aria-label="Mood today">
+          <button class="diary__mood is-on" type="button" role="radio" aria-checked="true" data-mood="sunny" title="Sunny">☀</button>
+          <button class="diary__mood" type="button" role="radio" aria-checked="false" data-mood="tender" title="Tender">♡</button>
+          <button class="diary__mood" type="button" role="radio" aria-checked="false" data-mood="calm" title="Calm">☾</button>
+          <button class="diary__mood" type="button" role="radio" aria-checked="false" data-mood="heavy" title="Heavy">☁</button>
+          <button class="diary__mood" type="button" role="radio" aria-checked="false" data-mood="stormy" title="Stormy">✶</button>
+        </div>
+        <label class="diary__fieldlabel" for="diary-text">Today</label>
+        <textarea class="diary__text" id="diary-text" rows="3" placeholder="What happened, what stayed…"></textarea>
+        <button class="btn diary__save" type="button" data-save-entry>Keep it</button>
+      </section>
+
+      <section class="diary__list" aria-label="Our entries" data-diary-list>
+        <p class="diary__empty" data-diary-empty>Nothing here yet. The first one can be yours.</p>
+      </section>
+
+      <footer class="diary__share">
+        <p class="diary__sharelabel">Got a code from the other one?</p>
+        <div class="diary__sharerow">
+          <input class="diary__codein" type="text" placeholder="Paste a code…" data-code-in
+                 autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Paste an entry code">
+          <button class="btn" type="button" data-code-add>Add</button>
+        </div>
+        <p class="diary__note" data-diary-note aria-live="polite"></p>
+        <p class="diary__fine">Entries live only in this browser, encrypted with the seed word in diary.js. Codes carry one entry, for the other to keep.</p>
+      </footer>
+    </div>
+  </dialog>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="fx" aria-hidden="true"></div>
+
+  <dialog class="lightbox" aria-label="Photograph">
+    <img alt="">
+    <button class="lightbox__close btn" type="button">Close</button>
+  </dialog>
+
+  <dialog class="film" aria-label="Ten seconds, with sound">
+    <video src="assets/video/laugh.mp4" playsinline controls preload="none"></video>
+    <button class="film__close btn" type="button">Close</button>
+  </dialog>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="main.js"></script>
+  <script src="diary.js"></script>
+</body>
+</html>
